@@ -1,0 +1,189 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": {
+    "text": "Wealth and Internet Connectivity",
+    "subtitle": "Countries with larger digital economies generally show higher internet participation",
+    "anchor": "start",
+    "fontSize": 24,
+    "subtitleFontSize": 14
+  },
+
+  "width": 900,
+  "height": 500,
+
+  "data": {
+    "url": "Data/Internet_Users_by_Country_and_Population.csv"
+  },
+
+  "transform": [
+    {
+      "calculate": "toNumber(datum['Internet users'])",
+      "as": "internet_users_num"
+    },
+    {
+      "calculate": "toNumber(datum['Percentage_Internet_Users'])",
+      "as": "internet_pct_num"
+    },
+    {
+      "calculate": "toNumber(datum['Population_2021'])",
+      "as": "population_num"
+    },
+    {
+      "filter": "datum.internet_users_num > 0"
+    }
+  ],
+
+  "layer": [
+
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.75,
+        "stroke": "white",
+        "strokeWidth": 0.5
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "internet_users_num",
+          "type": "quantitative",
+          "title": "Internet Users",
+          "scale": {
+            "type": "log"
+          }
+        },
+
+        "y": {
+          "field": "internet_pct_num",
+          "type": "quantitative",
+          "title": "Internet Users (%)",
+          "scale": {
+            "domain": [0, 100]
+          }
+        },
+
+        "size": {
+          "field": "population_num",
+          "type": "quantitative",
+          "title": "Population",
+          "scale": {
+            "range": [40, 2000]
+          }
+        },
+
+        "color": {
+          "condition": {
+            "test": "datum.Country == 'Australia'",
+            "value": "#ff9500"
+          },
+          "value": "#4c78a8"
+        },
+
+        "tooltip": [
+
+          {
+            "field": "Country",
+            "title": "Country"
+          },
+
+          {
+            "field": "internet_users_num",
+            "title": "Internet Users",
+            "format": ","
+          },
+
+          {
+            "field": "population_num",
+            "title": "Population",
+            "format": ","
+          },
+
+          {
+            "field": "internet_pct_num",
+            "title": "Internet Users (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+
+    {
+      "transform": [
+        {
+          "regression": "internet_pct_num",
+          "on": "internet_users_num"
+        }
+      ],
+
+      "mark": {
+        "type": "line",
+        "color": "#333",
+        "strokeWidth": 3
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "internet_users_num",
+          "type": "quantitative"
+        },
+
+        "y": {
+          "field": "internet_pct_num",
+          "type": "quantitative"
+        }
+      }
+    },
+
+    {
+      "transform": [
+        {
+          "filter": "datum.Country == 'Australia'"
+        }
+      ],
+
+      "mark": {
+        "type": "text",
+        "dx": 12,
+        "dy": -10,
+        "fontWeight": "bold",
+        "fontSize": 13,
+        "color": "#ff9500"
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "internet_users_num",
+          "type": "quantitative"
+        },
+
+        "y": {
+          "field": "internet_pct_num",
+          "type": "quantitative"
+        },
+
+        "text": {
+          "value": "Australia"
+        }
+      }
+    }
+  ],
+
+  "config": {
+
+    "background": "#fafafa",
+
+    "view": {
+      "stroke": null
+    },
+
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "gridColor": "#e5e5e5"
+    }
+  }
+}

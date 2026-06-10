@@ -1,0 +1,2359 @@
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+
+    --bg: #d1f7f1b7;
+    --card: #dfd88fda;
+    --text: #0F172A;
+    --muted: #6b7280;
+
+    --accent: #2563eb;
+    --border: #00153f;
+
+    --shadow:
+        0 4px 12px rgba(0, 0, 0, 0.879),
+        0 1px 3px rgba(0, 0, 0, 0.937);
+
+    --radius: 18px;
+}
+
+/* =========================
+   BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+
+    line-height: 1.7;
+
+    padding: 40px 24px;
+
+    overflow-x: hidden;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+
+    max-width: 1600px;
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 40px;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+
+    background:
+        linear-gradient(
+            135deg,
+            #dfd88fda,
+            #9eb9ec
+        );
+
+    border-radius: 28px;
+
+    padding: 70px;
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    background:
+        radial-gradient(
+            rgba(37,99,235,0.08),
+            transparent 70%
+        );
+
+    top: -120px;
+    right: -120px;
+
+    border-radius: 50%;
+}
+
+.hero h1 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 4rem;
+    line-height: 1.05;
+
+    margin-bottom: 20px;
+
+    max-width: 900px;
+}
+
+.hero p {
+
+    font-size: 1.15rem;
+
+    color: var(--muted);
+
+    max-width: 850px;
+}
+
+/* =========================
+   SECTION TITLES
+========================= */
+
+.section-title {
+
+    font-size: 2.2rem;
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+
+    color: var(--muted);
+
+    margin-bottom: 25px;
+
+    max-width: 850px;
+}
+
+/* =========================
+   GRID SYSTEM
+========================= */
+
+.grid-2 {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 28px;
+}
+
+.grid-3 {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+/* =========================
+   VISUAL CARDS
+========================= */
+
+.card {
+
+    background: var(--card);
+
+    border-radius: var(--radius);
+
+    padding: 28px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    position: relative;
+}
+
+.card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.425),
+        0 3px 8px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+
+    font-size: 1.4rem;
+
+    margin-bottom: 12px;
+}
+
+.card p {
+
+    color: var(--muted);
+
+    margin-bottom: 20px;
+}
+
+/* =========================
+   FEATURED CARD
+========================= */
+
+.feature-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #f7eabb,
+            #f0f7ff
+        );
+
+    border-left: 6px solid var(--accent);
+}
+
+/* =========================
+   FULL WIDTH GRAPH
+========================= */
+
+.full-width {
+
+    width: 100%;
+}
+
+/* =========================
+   SIDE BY SIDE CHARTS
+========================= */
+
+.chart-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px;
+
+    align-items: start;
+}
+
+/* =========================
+   KPI CARDS
+========================= */
+
+.kpi-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.kpi {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+    box-shadow: var(--shadow);
+
+    text-align: center;
+}
+
+.kpi h3 {
+
+    font-size: 0.95rem;
+
+    color: var(--muted);
+
+    margin-bottom: 10px;
+}
+
+.kpi .value {
+
+    font-size: 2.4rem;
+
+    font-weight: 700;
+
+    color: var(--accent);
+}
+
+/* =========================
+   TEXT PANELS
+========================= */
+
+
+/* =========================
+   VEGA EMBED
+========================= */
+
+.vega-embed {
+
+    width: 100%;
+}
+
+.vega-embed summary {
+    display: none;
+}
+
+.vega-embed svg {
+
+    shape-rendering: geometricPrecision;
+    text-rendering: geometricPrecision;
+
+    overflow: visible;
+}
+
+/* =========================
+   GRAPH CONTAINERS
+========================= */
+
+.visual-container {
+
+    background: rgba(240, 218, 50, 0.551);
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    box-shadow: var(--shadow);
+}
+
+/* =========================
+   NARRATIVE BLOCKS
+========================= */
+
+.story-block {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.story-block p {
+
+    font-size: 1.05rem;
+
+    color: #374151;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    margin-top: 70px;
+
+    padding-top: 30px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 0.95rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+
+    .grid-3,
+    .kpi-grid {
+
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .grid-2,
+    .grid-3,
+    .chart-row,
+    .kpi-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+
+        padding: 40px;
+    }
+
+    .hero h1 {
+
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding: 20px;
+    }
+
+    .hero {
+
+        padding: 30px;
+    }
+
+    .hero h1 {
+
+        font-size: 2.2rem;
+    }
+}
+
+/* =========================
+   STORY SECTIONS
+========================= */
+
+.story-section {
+
+    margin-bottom: 80px;
+}
+
+/* =========================
+   SECTION HEADER
+========================= */
+
+.story-header {
+
+    margin-bottom: 28px;
+
+    max-width: 900px;
+}
+
+.story-header h2 {
+
+    font-size: 2.2rem;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+
+    color: #111827;
+}
+
+.story-header p {
+
+    font-size: 1.05rem;
+
+    color: #6b7280;
+
+    line-height: 1.8;
+}
+
+/* =========================
+   MAIN STORY CARD
+========================= */
+
+.story-card {
+
+    background: rgba(255,255,255,0.92);
+
+    backdrop-filter: blur(12px);
+
+    border-radius: 28px;
+
+    padding: 36px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.06),
+        0 2px 8px rgba(0,0,0,0.05);
+
+    border: 1px solid rgba(255,255,255,0.7);
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 32px;
+
+    align-items: center;
+}
+
+/* =========================
+   CHART AREA
+========================= */
+
+.chart-container {
+
+    background: #fafafa;
+
+    border-radius: 22px;
+
+    padding: 24px;
+
+    border: 1px solid #edf0f5;
+}
+
+/* =========================
+   INSIGHT CARD
+========================= */
+
+.insight-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f6f9ff
+        );
+
+    border-radius: 22px;
+
+    padding: 28px;
+
+    border-left: 5px solid #2563eb;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.05);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+/* =========================
+   LABEL
+========================= */
+
+.insight-label {
+
+    display: inline-flex;
+
+    width: fit-content;
+
+    padding: 6px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(37,99,235,0.1);
+
+    color: #2563eb;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+}
+
+/* =========================
+   INSIGHT TITLE
+========================= */
+
+.insight-card h3 {
+
+    font-size: 1.5rem;
+
+    line-height: 1.3;
+
+    color: #111827;
+}
+
+/* =========================
+   INSIGHT TEXT
+========================= */
+
+.insight-card p {
+
+    color: #4b5563;
+
+    line-height: 1.8;
+
+    font-size: 1rem;
+}
+
+/* =========================
+   FLOATING EFFECT
+========================= */
+
+.story-card:hover {
+
+    transform: translateY(-4px);
+
+    transition: 0.3s ease;
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.08),
+        0 6px 16px rgba(0,0,0,0.06);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .story-card {
+
+        grid-template-columns: 1fr;
+    }
+
+    .insight-card {
+
+        margin-top: 10px;
+    }
+}
+/* =========================
+   DARK STORY VARIANT
+========================= */
+
+.dark-variant {
+
+    margin-top: 90px;
+}
+
+/* =========================
+   COMPACT HEADER
+========================= */
+
+.compact-header {
+
+    margin-bottom: 28px;
+}
+
+.section-kicker {
+
+    display: inline-block;
+
+    padding: 6px 14px;
+
+    background: rgba(37,99,235,0.08);
+
+    color: #2563eb;
+
+    border-radius: 999px;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    margin-bottom: 16px;
+}
+
+/* =========================
+   TIMELINE STORY CARD
+========================= */
+
+.timeline-story-card {
+
+    display: grid;
+
+    grid-template-columns: 0.95fr 1.7fr;
+
+    gap: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f8fbff
+        );
+
+    border-radius: 30px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.06);
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+/* =========================
+   LEFT INSIGHT PANEL
+========================= */
+
+.timeline-insight-panel {
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #f5f9ff
+        );
+
+    border-radius: 24px;
+
+    padding: 28px;
+
+    border: 1px solid #edf2f7;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+/* =========================
+   INSIGHT PILL
+========================= */
+
+.insight-pill {
+
+    display: inline-flex;
+
+    width: fit-content;
+
+    padding: 6px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(37,99,235,0.1);
+
+    color: #2563eb;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+/* =========================
+   LEFT TEXT
+========================= */
+
+.timeline-insight-panel h3 {
+
+    font-size: 2rem;
+
+    line-height: 1.2;
+
+    margin-bottom: 18px;
+
+    color: #111827;
+}
+
+.timeline-insight-panel p {
+
+    font-size: 1rem;
+
+    line-height: 1.9;
+
+    color: #4b5563;
+}
+
+/* =========================
+   MINI STATS
+========================= */
+
+.mini-stat-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 16px;
+}
+
+.mini-stat {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.04);
+}
+
+.mini-stat span {
+
+    font-size: 0.85rem;
+
+    color: #6b7280;
+}
+
+.mini-stat h4 {
+
+    font-size: 2rem;
+
+    margin: 10px 0;
+
+    color: #2563eb;
+}
+
+.mini-stat p {
+
+    font-size: 0.9rem;
+
+    line-height: 1.5;
+}
+
+/* =========================
+   CALLOUT
+========================= */
+
+.floating-callout {
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #ffffff
+        );
+
+    border-left: 5px solid #2563eb;
+
+    border-radius: 18px;
+
+    padding: 22px;
+}
+
+.floating-callout h4 {
+
+    margin-bottom: 10px;
+
+    font-size: 1rem;
+}
+
+/* =========================
+   CHART PANEL
+========================= */
+
+.timeline-chart-panel {
+
+    position: relative;
+
+    background: white;
+
+    border-radius: 24px;
+
+    padding: 16px;
+
+    overflow: hidden;
+
+    border: 1px solid #edf2f7;
+}
+
+/* =========================
+   GLOW EFFECT
+========================= */
+
+.chart-glow {
+
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    background:
+        radial-gradient(
+            rgba(37,99,235,0.12),
+            transparent 70%
+        );
+
+    top: -100px;
+    right: -100px;
+
+    pointer-events: none;
+}
+
+/* =========================
+   VEGA EMBED
+========================= */
+
+.timeline-chart-panel .vega-embed {
+
+    width: 100%;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1200px) {
+
+    .timeline-story-card {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   DUAL VISUAL STORY SECTION
+========================================= */
+
+.dual-visual-story {
+
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.6fr;
+
+    gap: 34px;
+
+    margin-top: 90px;
+
+    margin-bottom: 90px;
+
+    align-items: start;
+}
+
+/* =========================================
+   LEFT STORY PANEL
+========================================= */
+
+.dual-story-panel {
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #f8fbff
+        );
+
+    border-radius: 28px;
+
+    padding: 34px;
+
+    box-shadow:
+        0 12px 28px rgba(0,0,0,0.06);
+
+    position: sticky;
+
+    top: 30px;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.dual-story-panel h2 {
+
+    font-size: 2.5rem;
+
+    line-height: 1.15;
+
+    margin-bottom: 22px;
+
+    color: #111827;
+}
+
+.dual-story-panel p {
+
+    color: #4b5563;
+
+    line-height: 1.9;
+
+    font-size: 1rem;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.story-divider {
+
+    width: 100%;
+    height: 1px;
+
+    background: #e5e7eb;
+
+    margin: 28px 0;
+}
+
+/* =========================================
+   INSIGHTS
+========================================= */
+
+.story-insight {
+
+    margin-bottom: 28px;
+}
+
+.story-insight h3 {
+
+    font-size: 1.25rem;
+
+    margin-bottom: 12px;
+
+    color: #1f2937;
+}
+
+.secondary-insight {
+
+    padding: 22px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #ffffff
+        );
+
+    border-left: 4px solid #2563eb;
+}
+
+/* =========================================
+   KPI ROW
+========================================= */
+
+.story-kpis {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 16px;
+
+    margin-top: 28px;
+}
+
+.story-kpi {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.04);
+}
+
+.story-kpi span {
+
+    font-size: 0.85rem;
+
+    color: #6b7280;
+}
+
+.story-kpi h4 {
+
+    font-size: 1.7rem;
+
+    margin-top: 10px;
+
+    color: #2563eb;
+}
+
+/* =========================================
+   RIGHT VISUAL GRID
+========================================= */
+
+.parallel-visual-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+}
+
+/* =========================================
+   GRAPH CARDS
+========================================= */
+
+.parallel-graph-card {
+
+    background: white;
+
+    border-radius: 28px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 10px 24px rgba(0,0,0,0.06);
+
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 700px;
+}
+
+/* =========================================
+   GRAPH LABEL
+========================================= */
+
+.graph-label {
+
+    display: inline-flex;
+
+    padding: 6px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(37,99,235,0.1);
+
+    color: #2563eb;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   VEGA EMBEDS
+========================================= */
+
+.parallel-graph-card .vega-embed {
+
+    width: 100%;
+}
+
+/* =========================================
+   HOVER EFFECT
+========================================= */
+
+.parallel-graph-card:hover {
+
+    transform: translateY(-4px);
+
+    transition: 0.3s ease;
+
+    box-shadow:
+        0 20px 36px rgba(0,0,0,0.08);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1400px) {
+
+    .dual-visual-story {
+
+        grid-template-columns: 1fr;
+    }
+
+    .parallel-visual-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .dual-story-panel {
+
+        position: relative;
+
+        top: 0;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .story-kpis {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   ANALYTICS COMPARISON SECTION
+========================================= */
+
+.analytics-comparison-section {
+
+    margin-top: 100px;
+
+    margin-bottom: 100px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.analytics-header {
+
+    max-width: 900px;
+
+    margin-bottom: 40px;
+}
+
+.analytics-header h2 {
+
+    font-size: 3rem;
+
+    line-height: 1.1;
+
+    margin-bottom: 18px;
+
+    color: #111827;
+}
+
+.analytics-header p {
+
+    font-size: 1.08rem;
+
+    line-height: 1.9;
+
+    color: #4b5563;
+}
+
+/* =========================================
+   TWO GRAPH GRID
+========================================= */
+
+.analytics-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 32px;
+}
+
+/* =========================================
+   ANALYTICS CARD
+========================================= */
+
+.analytics-card {
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #f8fbff
+        );
+
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 12px 28px rgba(0,0,0,0.06);
+
+    transition: 0.3s ease;
+}
+
+.analytics-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 22px 40px rgba(0,0,0,0.08);
+}
+
+/* =========================================
+   GRAPH FRAME
+========================================= */
+
+.graph-frame {
+
+    padding: 22px;
+
+    background: #fcfcfd;
+
+    border-bottom: 1px solid #edf2f7;
+}
+
+/* =========================================
+   STORY TEXT AREA
+========================================= */
+
+.graph-story {
+
+    padding: 28px;
+}
+
+/* =========================================
+   STORY TAG
+========================================= */
+
+.story-tag {
+
+    display: inline-flex;
+
+    padding: 6px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(37,99,235,0.08);
+
+    color: #2563eb;
+
+    font-size: 0.82rem;
+
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   STORY TITLE
+========================================= */
+
+.graph-story h3 {
+
+    font-size: 1.55rem;
+
+    line-height: 1.3;
+
+    margin-bottom: 16px;
+
+    color: #111827;
+}
+
+/* =========================================
+   STORY TEXT
+========================================= */
+
+.graph-story p {
+
+    color: #4b5563;
+
+    line-height: 1.9;
+
+    font-size: 1rem;
+
+    margin-bottom: 22px;
+}
+
+/* =========================================
+   CALLOUT NOTE
+========================================= */
+
+.graph-note {
+
+    padding: 18px 20px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #ffffff
+        );
+
+    border-left: 4px solid #2563eb;
+
+    color: #374151;
+
+    line-height: 1.8;
+
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   VEGA RESPONSIVE
+========================================= */
+
+.analytics-card .vega-embed {
+
+    width: 100%;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1300px) {
+
+    .analytics-grid {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .analytics-header h2 {
+
+        font-size: 2.2rem;
+    }
+}
+
+/* =========================================
+   PAIRED STORY GRID
+========================================= */
+
+.paired-story-grid {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 36px;
+
+    margin-top: 100px;
+
+    margin-bottom: 100px;
+}
+
+/* =========================================
+   ROW
+========================================= */
+
+.paired-story-row {
+
+    display: grid;
+
+    grid-template-columns: 0.85fr 1.35fr;
+
+    gap: 28px;
+
+    align-items: stretch;
+}
+
+/* =========================================
+   TEXT CARD
+========================================= */
+
+.paired-text-card {
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #f8fbff
+        );
+
+    border-radius: 30px;
+
+    padding: 34px;
+
+    box-shadow:
+        0 10px 28px rgba(0,0,0,0.06);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+/* =========================================
+   TEXT TITLE
+========================================= */
+
+.paired-text-card h2 {
+
+    font-size: 2.3rem;
+
+    line-height: 1.15;
+
+    margin: 18px 0;
+
+    color: #111827;
+}
+
+.paired-text-card p {
+
+    line-height: 1.9;
+
+    color: #4b5563;
+
+    font-size: 1rem;
+}
+
+/* =========================================
+   GRAPH CARD
+========================================= */
+
+.paired-graph-card {
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #fbfdff
+        );
+
+    border-radius: 30px;
+
+    padding: 24px;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.06);
+
+    overflow: hidden;
+}
+
+/* =========================================
+   MINI CALLOUT
+========================================= */
+
+.mini-callout {
+
+    margin-top: 28px;
+
+    padding: 18px 22px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #ffffff
+        );
+
+    border-left: 4px solid #2563eb;
+
+    line-height: 1.8;
+
+    color: #374151;
+}
+
+/* =========================================
+   STAT CHIPS
+========================================= */
+
+.stat-chip-row {
+
+    display: flex;
+
+    gap: 16px;
+
+    margin-top: 28px;
+}
+
+.stat-chip {
+
+    flex: 1;
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.04);
+}
+
+.stat-chip h4 {
+
+    font-size: 1.7rem;
+
+    color: #2563eb;
+
+    margin-bottom: 8px;
+}
+
+.stat-chip span {
+
+    color: #6b7280;
+
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.graph-top-label {
+
+    display: inline-flex;
+
+    padding: 6px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(37,99,235,0.08);
+
+    color: #2563eb;
+
+    font-size: 0.82rem;
+
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   VEGA
+========================================= */
+
+.paired-graph-card .vega-embed {
+
+    width: 100%;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1400px) {
+
+    .paired-story-row {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   GRAPH 9 — DIGITAL READINESS SECTION
+========================================================= */
+
+.inclusivity-section {
+
+    padding: 90px 5%;
+
+    background: #f4f7fb;
+}
+
+
+/* =========================================================
+   TOP HEADER
+========================================================= */
+
+.editorial-top-header {
+
+    max-width: 760px;
+
+    margin-bottom: 32px;
+}
+
+.section-kicker {
+
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    border-radius: 999px;
+
+    background: #dfe7ff;
+
+    color: #4d6fff;
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    margin-bottom: 20px;
+}
+
+.editorial-top-header h2 {
+
+    font-size: 3.2rem;
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    color: #0f172a;
+
+    margin-bottom: 22px;
+}
+
+.section-intro {
+
+    max-width: 720px;
+
+    font-size: 1.05rem;
+
+    line-height: 1.9;
+
+    color: #475569;
+}
+
+
+/* =========================================================
+   MAIN DASHBOARD LAYOUT
+========================================================= */
+
+.inclusivity-dashboard-card {
+
+    display: grid;
+
+    grid-template-columns: 0.82fr 1.18fr;
+
+    gap: 28px;
+
+    background: #eef3fb;
+
+    border-radius: 34px;
+
+    padding: 24px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   LEFT STORY PANEL
+========================================================= */
+
+.inclusivity-story-panel {
+
+    background: rgba(255,255,255,0.72);
+
+    backdrop-filter: blur(10px);
+
+    border-radius: 28px;
+
+    padding: 38px;
+
+    border: 1px solid rgba(255,255,255,0.6);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    height: 100%;
+}
+
+.mini-kicker {
+
+    display: inline-block;
+
+    align-self: flex-start;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    background: #dfe7ff;
+
+    color: #4d6fff;
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    margin-bottom: 24px;
+}
+
+.inclusivity-story-panel h3 {
+
+    font-size: 2.15rem;
+
+    line-height: 1.12;
+
+    color: #0f172a;
+
+    margin-bottom: 24px;
+
+    font-weight: 800;
+}
+
+.inclusivity-story-panel p {
+
+    font-size: 1rem;
+
+    line-height: 1.9;
+
+    color: #475569;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   STATS GRID
+========================================================= */
+
+.stat-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
+    margin-bottom: 32px;
+}
+
+.stat-box {
+
+    background: rgba(255,255,255,0.85);
+
+    border-radius: 22px;
+
+    padding: 24px;
+
+    box-shadow:
+        0 4px 12px rgba(15,23,42,0.03);
+}
+
+.stat-label {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 0.85rem;
+
+    margin-bottom: 12px;
+}
+
+.stat-box h4 {
+
+    font-size: 2rem;
+
+    color: #2563eb;
+
+    margin-bottom: 10px;
+
+    font-weight: 800;
+}
+
+.stat-box p {
+
+    margin: 0;
+
+    font-size: 0.92rem;
+
+    color: #64748b;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   CALLOUT BOX
+========================================================= */
+
+.editorial-callout {
+
+    background: rgba(255,255,255,0.75);
+
+    border-left: 4px solid #3b82f6;
+
+    border-radius: 18px;
+
+    padding: 24px;
+}
+
+.editorial-callout h5 {
+
+    font-size: 1rem;
+
+    margin-bottom: 14px;
+
+    color: #0f172a;
+
+    font-weight: 700;
+}
+
+.editorial-callout p {
+
+    margin: 0;
+
+    color: #475569;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   GRAPH PANEL
+========================================================= */
+
+.inclusivity-graph-panel {
+
+    background: rgba(255,255,255,0.72);
+
+    backdrop-filter: blur(10px);
+
+    border-radius: 28px;
+
+    padding: 20px;
+
+    border: 1px solid rgba(255,255,255,0.6);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    height: 100%;
+}
+
+.graph-label {
+
+    display: inline-block;
+
+    align-self: flex-start;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    background: #dfe7ff;
+
+    color: #4d6fff;
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   VEGA GRAPH CONTAINER
+========================================================= */
+
+#vis-digital-readiness {
+
+    width: 100%;
+
+    flex: 1;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+#vis-digital-readiness .vega-embed {
+
+    width: 100%;
+}
+
+#vis-digital-readiness canvas,
+#vis-digital-readiness svg {
+
+    width: 100% !important;
+
+    height: auto !important;
+
+    max-height: 620px;
+
+    border-radius: 18px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   REMOVE VEGA EXTRA PADDING
+========================================================= */
+
+.vega-embed summary {
+
+    display: none !important;
+}
+
+.vega-actions {
+
+    display: none !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media screen and (max-width: 1250px) {
+
+    .inclusivity-dashboard-card {
+
+        grid-template-columns: 1fr;
+    }
+
+    .inclusivity-story-panel,
+    .inclusivity-graph-panel {
+
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 700px) {
+
+    .editorial-top-header h2 {
+
+        font-size: 2.3rem;
+    }
+
+    .stat-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .inclusivity-story-panel,
+    .inclusivity-graph-panel {
+
+        padding: 24px;
+    }
+
+    .inclusivity-story-panel h3 {
+
+        font-size: 1.8rem;
+    }
+}
+
+/* =========================================================
+   FINAL STORY SECTION
+========================================================= */
+
+.final-story-section {
+
+    padding: 110px 5%;
+
+    background: linear-gradient(
+        to bottom,
+        #f4f7fb 0%,
+        #eef3fb 100%
+    );
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.final-story-header {
+
+    max-width: 850px;
+
+    margin-bottom: 50px;
+}
+
+.final-story-header h2 {
+
+    font-size: 3.5rem;
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    color: #0f172a;
+
+    margin-bottom: 22px;
+
+    letter-spacing: -1.5px;
+}
+
+.final-story-header p {
+
+    font-size: 1.08rem;
+
+    line-height: 1.9;
+
+    color: #475569;
+
+    max-width: 760px;
+}
+
+
+/* =========================================================
+   MAIN GRID
+========================================================= */
+
+.final-story-grid {
+
+    display: grid;
+
+    grid-template-columns: 0.85fr 1.15fr;
+
+    gap: 30px;
+
+    margin-bottom: 70px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   LEFT TEXT PANEL
+========================================================= */
+
+.final-story-text-panel {
+
+    background: rgba(255,255,255,0.72);
+
+    backdrop-filter: blur(10px);
+
+    border-radius: 30px;
+
+    padding: 42px;
+
+    border: 1px solid rgba(255,255,255,0.65);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.final-story-text-panel h3 {
+
+    font-size: 2.3rem;
+
+    line-height: 1.12;
+
+    color: #0f172a;
+
+    margin-bottom: 24px;
+
+    font-weight: 800;
+}
+
+.final-story-text-panel p {
+
+    font-size: 1rem;
+
+    line-height: 1.9;
+
+    color: #475569;
+
+    margin-bottom: 32px;
+}
+
+
+/* =========================================================
+   GRAPH PANEL
+========================================================= */
+
+.final-story-graph-panel {
+
+    background: rgba(255,255,255,0.78);
+
+    border-radius: 30px;
+
+    padding: 24px;
+
+    border: 1px solid rgba(255,255,255,0.65);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+
+/* =========================================================
+   HUMAN IMPACT
+========================================================= */
+
+.human-impact-card {
+
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+    gap: 30px;
+
+    align-items: stretch;
+}
+
+.human-impact-text {
+
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #111827
+    );
+
+    color: white;
+
+    border-radius: 30px;
+
+    padding: 50px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+.human-impact-text h3 {
+
+    font-size: 2.5rem;
+
+    line-height: 1.1;
+
+    margin-bottom: 26px;
+
+    font-weight: 800;
+}
+
+.human-impact-text p {
+
+    font-size: 1.05rem;
+
+    line-height: 1.9;
+
+    color: rgba(255,255,255,0.78);
+
+    margin-bottom: 34px;
+}
+
+
+/* =========================================================
+   QUOTE
+========================================================= */
+
+.quote-box {
+
+    border-left: 4px solid #3b82f6;
+
+    padding-left: 24px;
+
+    font-size: 1.15rem;
+
+    line-height: 1.8;
+
+    color: white;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   RADAR PANEL
+========================================================= */
+
+.human-impact-graph {
+
+    background: #061224;
+
+    border-radius: 30px;
+
+    padding: 24px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.graph-label {
+
+    display: inline-block;
+
+    align-self: flex-start;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    background: #dfe7ff;
+
+    color: #4d6fff;
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    margin-bottom: 16px;
+}
+
+.dark-label {
+
+    background: rgba(255,255,255,0.08);
+
+    color: #93c5fd;
+}
+
+
+/* =========================================================
+   VEGA CONTAINERS
+========================================================= */
+
+#vis-hidden-divide,
+#vis-global-readiness {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+#vis-hidden-divide canvas,
+#vis-hidden-divide svg,
+#vis-global-readiness canvas,
+#vis-global-readiness svg {
+
+    width: 100% !important;
+
+    height: auto !important;
+
+    border-radius: 18px;
+}
+
+
+/* =========================================================
+   REMOVE VEGA ACTIONS
+========================================================= */
+
+.vega-actions {
+
+    display: none !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media screen and (max-width: 1250px) {
+
+    .final-story-grid,
+    .human-impact-card {
+
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 700px) {
+
+    .final-story-header h2 {
+
+        font-size: 2.5rem;
+    }
+
+    .final-story-text-panel,
+    .human-impact-text,
+    .final-story-graph-panel,
+    .human-impact-graph {
+
+        padding: 26px;
+    }
+
+    .final-story-text-panel h3,
+    .human-impact-text h3 {
+
+        font-size: 1.9rem;
+    }
+}

@@ -1,0 +1,206 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Australia’s Hidden Digital Divide",
+    "subtitle": "High national rankings mask major inequality between urban and remote communities",
+    "anchor": "start",
+    "fontSize": 28,
+    "subtitleFontSize": 15,
+    "color": "#111"
+  },
+  "width": 820,
+  "height": 420,
+  "data": {
+    "url": "Data/digital_divide_clean.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.year == 2020"
+    },
+    {
+      "fold": [
+        "access",
+        "affordability",
+        "digital_ability",
+        "inclusion_index"
+      ],
+      "as": [
+        "metric",
+        "score"
+      ]
+    },
+    {
+      "calculate": "toNumber(datum.score)",
+      "as": "score_num"
+    },
+    {
+      "calculate": "datum.region == 'Capital Cities' ? 'Urban' : datum.region == 'Australia' ? 'National' : datum.region == 'Remote NT' ? 'Remote' : 'Regional'",
+      "as": "region_type"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 3,
+        "size": 12
+      },
+      "encoding": {
+        "y": {
+          "field": "region",
+          "type": "nominal",
+          "sort": [
+            "Capital Cities",
+            "Australia",
+            "Rural NSW",
+            "Rural VIC",
+            "Indigenous Australians",
+            "Remote NT"
+          ],
+          "title": null,
+          "axis": {
+            "labelFontSize": 13,
+            "labelColor": "#222"
+          }
+        },
+        "x": {
+          "field": "score_num",
+          "type": "quantitative",
+          "title": "Digital Inclusion Score",
+          "stack": null,
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "axis": {
+            "tickCount": 10,
+            "grid": true,
+            "gridColor": "#e6e6e6",
+            "titleFontSize": 15,
+            "labelFontSize": 12
+          }
+        },
+          "yOffset": {
+          "field": "metric"
+        },
+        "color": {
+          "field": "metric",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "access",
+              "affordability",
+              "digital_ability",
+              "inclusion_index"
+            ],
+            "range": [
+              "#ff9f1c",
+              "#457b9d",
+              "#2a9d8f",
+              "#9b5de5"
+            ]
+          },
+          "legend": {
+            "title": "Digital Metrics",
+            "orient": "top",
+            "columns": 4,
+            "titleFontSize": 13,
+            "labelFontSize": 12
+          }
+        },
+        "tooltip": [
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "region_type",
+            "title": "Area Type"
+          },
+          {
+            "field": "metric",
+            "title": "Metric"
+          },
+          {
+            "field": "score_num",
+            "title": "Score"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.region == 'Remote NT' && datum.metric == 'inclusion_index'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": -10,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#b00020"
+      },
+      "encoding": {
+        "x": {
+          "field": "score_num",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "region",
+          "type": "nominal"
+        },
+        "text": {
+          "value": "Lowest inclusion in Australia"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.region == 'Capital Cities' && datum.metric == 'inclusion_index'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": -12,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#1d3557"
+      },
+      "encoding": {
+        "x": {
+          "field": "score_num",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "region",
+          "type": "nominal"
+        },
+        "text": {
+          "value": "Highest national inclusion"
+        }
+      }
+    }
+  ],
+  "config": {
+    "background": "#fafafa",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "domainColor": "#999",
+      "tickColor": "#999"
+    }
+  }
+}

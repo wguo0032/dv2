@@ -1,0 +1,231 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": {
+    "text": "Internet Access Growth Over Time",
+    "subtitle": "Australia compared with major global economies from 2000 to 2024",
+    "anchor": "start",
+    "fontSize": 24,
+    "subtitleFontSize": 14,
+    "color": "#222"
+  },
+
+  "width": 1200,
+  "height": 600,
+
+  "data": {
+    "url": "Data/Global_Household_Internet_Access.csv",
+    "format": {
+      "type": "csv"
+    }
+  },
+
+  "transform": [
+    {
+      "filter": {
+        "field": "country_name",
+        "oneOf": [
+          "Australia",
+          "United States",
+          "United Kingdom",
+          "Japan",
+          "India"
+        ]
+      }
+    },
+
+    {
+      "calculate": "toNumber(datum.year)",
+      "as": "year_num"
+    },
+
+    {
+      "calculate": "toNumber(datum.internet_access_pct)",
+      "as": "internet_pct"
+    }
+  ],
+
+  "layer": [
+
+    {
+      "transform": [
+        {
+          "filter": "datum.country_name != 'Australia'"
+        }
+      ],
+
+      "mark": {
+        "type": "line",
+        "strokeWidth": 5,
+        "opacity": 0.55
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "year_num",
+          "type": "quantitative",
+          "title": "Year",
+          "axis": {
+            "tickMinStep": 2,
+            "labelAngle": 0
+          }
+        },
+
+        "y": {
+          "field": "internet_pct",
+          "type": "quantitative",
+          "title": "Internet Access (%)",
+          "scale": {
+            "domain": [0, 100]
+          }
+        },
+
+        "color": {
+          "field": "country_name",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Australia",
+              "United States",
+              "United Kingdom",
+              "Japan",
+              "India"
+            ],
+
+            "range": [
+              "#ff9500",
+              "#4e79a7",
+              "#b07aa1",
+              "#76b7b2",
+              "#9c755f"
+            ]
+          },
+
+          "legend": {
+            "title": "Countries",
+            "orient": "right",
+            "labelFontSize": 12,
+            "titleFontSize": 13,
+            "symbolStrokeWidth": 4
+          }
+        },
+
+        "tooltip": [
+          {
+            "field": "country_name",
+            "title": "Country"
+          },
+          {
+            "field": "year_num",
+            "title": "Year"
+          },
+          {
+            "field": "internet_pct",
+            "title": "Internet Access (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+
+    {
+      "transform": [
+        {
+          "filter": "datum.country_name == 'Australia'"
+        }
+      ],
+
+      "mark": {
+        "type": "line",
+        "strokeWidth": 5,
+        "color": "#ff9500"
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "year_num",
+          "type": "quantitative"
+        },
+
+        "y": {
+          "field": "internet_pct",
+          "type": "quantitative"
+        },
+
+        "tooltip": [
+          {
+            "field": "country_name",
+            "title": "Country"
+          },
+          {
+            "field": "year_num",
+            "title": "Year"
+          },
+          {
+            "field": "internet_pct",
+            "title": "Internet Access (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+
+    {
+      "data": {
+        "values": [
+          {
+            "year_num": 2020,
+            "internet_pct": 88,
+            "label": "COVID-19 accelerated global internet adoption"
+          }
+        ]
+      },
+
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontWeight": "bold",
+        "color": "#444",
+        "align": "left",
+        "dx": 15,
+        "dy": -15
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "year_num",
+          "type": "quantitative"
+        },
+
+        "y": {
+          "field": "internet_pct",
+          "type": "quantitative"
+        },
+
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+
+  "config": {
+
+    "background": "#fafafa",
+
+    "view": {
+      "stroke": null
+    },
+
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "gridColor": "#dcdcdc",
+      "domainColor": "#000000",
+      "tickColor": "#000000"
+    }
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 600,
+  "height": 450,
+
+  "background": "#f8f8f8",
+
+  "title": {
+    "text": "Cost vs Speed Quadrant",
+    "subtitle": "Broadband affordability and internet performance",
+    "anchor": "start",
+    "fontSize": 24,
+    "subtitleFontSize": 14
+  },
+
+  "data": {
+    "values": [
+      {
+        "Country": "Australia",
+        "Speed": 75,
+        "MonthlyCost": 78,
+        "CostPerMbps": 0.90
+      },
+      {
+        "Country": "Singapore",
+        "Speed": 95,
+        "MonthlyCost": 42,
+        "CostPerMbps": 0.35
+      },
+      {
+        "Country": "South Korea",
+        "Speed": 118,
+        "MonthlyCost": 38,
+        "CostPerMbps": 0.30
+      },
+      {
+        "Country": "India",
+        "Speed": 59,
+        "MonthlyCost": 10,
+        "CostPerMbps": 0.17
+      },
+      {
+        "Country": "Indonesia",
+        "Speed": 36,
+        "MonthlyCost": 45,
+        "CostPerMbps": 1.25
+      }
+    ]
+  },
+
+  "layer": [
+
+    {
+      "mark": {
+        "type": "rect",
+        "opacity": 0.04,
+        "color": "#4dabf7"
+      },
+
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "x2": {
+          "datum": 60
+        },
+        "y": {
+          "datum": 0
+        },
+        "y2": {
+          "datum": 60
+        }
+      }
+    },
+
+    {
+      "mark": {
+        "type": "rect",
+        "opacity": 0.04,
+        "color": "#51cf66"
+      },
+
+      "encoding": {
+        "x": {
+          "datum": 60
+        },
+        "x2": {
+          "datum": 130
+        },
+        "y": {
+          "datum": 0
+        },
+        "y2": {
+          "datum": 60
+        }
+      }
+    },
+
+    {
+      "mark": {
+        "type": "rect",
+        "opacity": 0.04,
+        "color": "#ff922b"
+      },
+
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "x2": {
+          "datum": 60
+        },
+        "y": {
+          "datum": 60
+        },
+        "y2": {
+          "datum": 120
+        }
+      }
+    },
+
+    {
+      "mark": {
+        "type": "rect",
+        "opacity": 0.04,
+        "color": "#ff6b6b"
+      },
+
+      "encoding": {
+        "x": {
+          "datum": 60
+        },
+        "x2": {
+          "datum": 130
+        },
+        "y": {
+          "datum": 60
+        },
+        "y2": {
+          "datum": 120
+        }
+      }
+    },
+
+    {
+      "mark": {
+        "type": "rule",
+        "strokeDash": [6, 6],
+        "color": "#777"
+      },
+
+      "encoding": {
+        "x": {
+          "datum": 60
+        }
+      }
+    },
+
+    {
+      "mark": {
+        "type": "rule",
+        "strokeDash": [6, 6],
+        "color": "#777"
+      },
+
+      "encoding": {
+        "y": {
+          "datum": 60
+        }
+      }
+    },
+
+    {
+      "data": {
+        "values": [
+          {
+            "x": 20,
+            "y": 20,
+            "label": "Slow + Affordable"
+          },
+          {
+            "x": 95,
+            "y": 20,
+            "label": "Fast + Affordable"
+          },
+          {
+            "x": 20,
+            "y": 105,
+            "label": "Slow + Expensive"
+          },
+          {
+            "x": 95,
+            "y": 105,
+            "label": "Fast + Expensive"
+          }
+        ]
+      },
+
+      "mark": {
+        "type": "text",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "opacity": 0.45
+      },
+
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.9,
+        "stroke": "white",
+        "strokeWidth": 2
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "Speed",
+          "type": "quantitative",
+          "title": "Internet Speed (Mbps)",
+
+          "scale": {
+            "domain": [0, 130]
+          }
+        },
+
+        "y": {
+          "field": "MonthlyCost",
+          "type": "quantitative",
+          "title": "Monthly Broadband Cost (USD)",
+
+          "scale": {
+            "domain": [0, 120]
+          }
+        },
+
+        "size": {
+          "field": "CostPerMbps",
+          "type": "quantitative",
+
+          "scale": {
+            "range": [300, 3000]
+          }
+        },
+
+        "color": {
+          "condition": {
+            "test": "datum.Country == 'Australia'",
+            "value": "#ff6b6b"
+          },
+
+          "value": "#4dabf7"
+        },
+
+        "tooltip": [
+          {
+            "field": "Country"
+          },
+          {
+            "field": "Speed",
+            "title": "Internet Speed"
+          },
+          {
+            "field": "MonthlyCost",
+            "title": "Monthly Cost"
+          },
+          {
+            "field": "CostPerMbps",
+            "title": "Cost per Mbps"
+          }
+        ]
+      }
+    },
+
+    {
+      "mark": {
+        "type": "text",
+        "dy": -16,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+
+      "encoding": {
+        "x": {
+          "field": "Speed",
+          "type": "quantitative"
+        },
+
+        "y": {
+          "field": "MonthlyCost",
+          "type": "quantitative"
+        },
+
+        "text": {
+          "field": "Country"
+        }
+      }
+    }
+  ],
+
+  "config": {
+
+    "view": {
+      "stroke": null
+    },
+
+    "axis": {
+      "gridColor": "#dddddd",
+      "labelFontSize": 12,
+      "titleFontSize": 13
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": {
+    "text": "Age and Digital Participation",
+    "subtitle": "Older populations experience substantially lower internet participation rates",
+    "anchor": "start",
+    "fontSize": 24,
+    "subtitleFontSize": 14
+  },
+
+  "width": 760,
+  "height": 520,
+
+  "data": {
+    "url": "Data/internet-users-by-age.csv"
+  },
+
+  "transform": [
+    {
+      "fold": [
+        "16-24 year-olds",
+        "55-74 year-olds"
+      ],
+      "as": [
+        "age_group",
+        "participation_rate"
+      ]
+    },
+
+    {
+      "calculate": "toNumber(datum.participation_rate)",
+      "as": "rate_num"
+    },
+
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "rate_num",
+          "as": "max_rate"
+        },
+        {
+          "op": "min",
+          "field": "rate_num",
+          "as": "min_rate"
+        }
+      ],
+      "groupby": ["Country"]
+    },
+
+    {
+      "calculate": "datum.max_rate - datum.min_rate",
+      "as": "gap"
+    }
+  ],
+
+  "layer": [
+
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 3,
+        "color": "#cbd5e1"
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "rate_num",
+          "type": "quantitative",
+          "title": "Internet Participation (%)",
+          "scale": {
+            "domain": [0, 100]
+          }
+        },
+
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": {
+            "field": "gap",
+            "order": "descending"
+          },
+          "title": null
+        },
+
+        "detail": {
+          "field": "country"
+        }
+      }
+    },
+
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 140,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "rate_num",
+          "type": "quantitative"
+        },
+
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": {
+            "field": "gap",
+            "order": "descending"
+          }
+        },
+
+        "color": {
+          "field": "age_group",
+          "type": "nominal",
+          "title": "Age Group",
+
+          "scale": {
+            "domain": [
+              "16-24 year-olds",
+              "55-74 year-olds"
+            ],
+
+            "range": [
+              "#f59e0b",
+              "#5b7c99"
+            ]
+          }
+        },
+
+        "tooltip": [
+
+          {
+            "field": "country",
+            "title": "Country"
+          },
+
+          {
+            "field": "age_group",
+            "title": "Age Group"
+          },
+
+          {
+            "field": "rate_num",
+            "title": "Participation (%)",
+            "format": ".1f"
+          },
+
+          {
+            "field": "gap",
+            "title": "Generational Gap",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'Australia' && datum.age_group == '55-74 year-olds'"
+        }
+      ],
+
+      "mark": {
+        "type": "text",
+        "dx": 12,
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#ff9500"
+      },
+
+      "encoding": {
+
+        "x": {
+          "field": "rate_num",
+          "type": "quantitative"
+        },
+
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": {
+            "field": "gap",
+            "order": "descending"
+          }
+        },
+
+        "text": {
+          "value": "Australia"
+        }
+      }
+    }
+  ],
+
+  "config": {
+
+    "background": "#fafafa",
+
+    "view": {
+      "stroke": null
+    },
+
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "gridColor": "#e5e7eb"
+    },
+
+    "legend": {
+      "titleFontSize": 12,
+      "labelFontSize": 11,
+      "orient": "top"
+    }
+  }
+}

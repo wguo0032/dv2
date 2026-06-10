@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Australia and the Global Digital Divide</title>
+
+    <!-- Vega Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="hero">
+
+        <<section class="hero">
+
+```
+<div class="hero-left">
+
+    <span class="hero-tag">
+        FIT2179 Data Visualisation 2
+    </span>
+
+    <h1>
+        Australia and the <br>
+        Global Digital Divide
+    </h1>
+
+    <p class="hero-subtitle">
+        Australia ranks among the world’s most connected nations,
+        yet digital inequality still affects affordability,
+        broadband quality, and accessibility across remote communities.
+    </p>
+
+</div>
+
+</section>
+
+
+    <!-- =========================
+         STORY SECTION EXAMPLE
+    ========================== -->
+
+
+</body>
+
+    <section class="story-section">
+
+    <div class="story-header">
+
+        <h2>
+            Australia in a Connected World
+        </h2>
+
+        <p>
+            Australia performs strongly in global internet access,
+            but comparisons with neighbouring nations reveal hidden
+            weaknesses in speed, affordability, and digital inclusivity.
+        </p>
+
+    </div>
+
+    <div class="story-card">
+
+        <!-- LEFT SIDE -->
+        <div class="chart-container">
+
+            <div id="vis-global-map"></div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="insight-card">
+
+            <span class="insight-label">
+                Global Context
+            </span>
+
+            <h3>
+                Australia ranks among the world’s most connected nations
+            </h3>
+
+            <p>
+                Australia stands among the world’s leading digital nations, with internet penetration rates approaching universal access across the population. The map highlights Australia as one of the strongest-performing countries globally, surpassed only by Finland in overall internet connectivity and adoption. This reflects Australia’s highly developed digital infrastructure, widespread mobile connectivity, and strong integration of online services into everyday life. However, the visualisation also reveals a broader global digital divide. While nations across Europe, North America, and parts of East Asia demonstrate similarly high levels of connectivity, many countries in Africa and developing regions continue to experience significantly lower internet access. The contrast emphasises that digital inclusion is closely tied to economic development, infrastructure investment, and national technology policy. Australia’s position therefore illustrates both its success as a digitally connected society and the unequal distribution of internet access across the world.
+
+            <div class="mini-insight">
+
+                <h4>
+                    Key Observation
+                </h4>
+
+                <p>
+                   Australia ranks among the highest-performing countries globally for internet penetration, indicating near-universal digital access.
+Finland is the only country shown to slightly outperform Australia in overall internet connectivity.
+Developed regions such as Europe, North America, and East Asia display consistently high internet adoption rates.
+Large parts of Africa and several developing nations remain significantly less connected, reinforcing the existence of a global digital divide.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+      
+    
+   <section class="story-section dark-variant">
+
+    <!-- SECTION HEADER -->
+
+    <div class="story-header compact-header">
+
+        <span class="section-kicker">
+            Digital Transformation
+        </span>
+
+        <h2>
+            Internet Access Growth Over Time
+        </h2>
+
+        <p>
+            Internet access expanded rapidly across the world during the
+            last two decades, transforming communication, work,
+            entertainment, and economic participation.
+        </p>
+
+    </div>
+
+    <!-- graph 2 -->
+
+    <div class="timeline-story-card">
+
+        <!-- LEFT STORY PANEL -->
+
+        <div class="timeline-insight-panel">
+
+            <div class="insight-top">
+
+                <span class="insight-pill">
+                    Growth Analysis
+                </span>
+
+                <h3>
+                    The pandemic accelerated global digital dependence
+                </h3>
+
+                <p>
+                    Global internet access has expanded dramatically over the past two decades, reshaping how societies communicate, work, learn, and participate in the digital economy. The visualisation demonstrates that Australia maintained consistently high internet penetration throughout the period, reaching near-total connectivity by 2024. Other advanced economies, including Finland, the United Kingdom, and Japan, followed similar trajectories, although growth began to stabilise as these countries approached market saturation. In contrast, developing economies such as India experienced slower initial adoption but underwent rapid acceleration in recent years, reflecting increased investment in mobile infrastructure and affordable internet technologies. The sharp rise after 2020 also highlights the impact of the COVID-19 pandemic, which intensified reliance on digital platforms for remote work, online education, streaming services, and social communication. Together, these trends illustrate how internet access evolved from a technological advantage into an essential component of modern economic and social life.
+                </p>
+
+            </div>
+
+            <!-- MINI STATS -->
+
+            <div class="mini-stat-grid">
+
+                <div class="mini-stat">
+
+                    <span>
+                        Australia
+                    </span>
+
+                    <h4>
+                        99%
+                    </h4>
+
+                    <p>
+                        internet access by 2024
+                    </p>
+
+                </div>
+
+                <div class="mini-stat">
+
+                    <span>
+                        India
+                    </span>
+
+                    <h4>
+                        +80%
+                    </h4>
+
+                    <p>
+                        growth since 2000
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CALLOUT -->
+
+            <div class="floating-callout">
+
+                <h4>
+                    Key Observation
+                </h4>
+
+                <p>
+                   Developed economies such as the United Kingdom, and Japan experienced strong early growth before stabilising near saturation levels above 90%.
+India recorded the most dramatic long-term growth, demonstrating how developing economies are rapidly closing the digital access gap.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT VISUAL PANEL -->
+
+        <div class="timeline-chart-panel">
+
+            <div class="chart-glow"></div>
+
+            <div id="vis-access-growth"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+   <!-- ========================================= -->
+<!-- SECTION 3 + 4 COMBINED STORY LAYOUT -->
+<!-- ========================================= -->
+
+<section class="dual-visual-story">
+
+    <!-- LEFT TEXT PANEL -->
+
+    <div class="dual-story-panel">
+
+        <span class="section-kicker">
+            Infrastructure & Inclusion
+        </span>
+
+        <h2>
+            Speed Alone Does Not Define Digital Equality
+        </h2>
+
+        <p>
+            Although Australia maintains strong internet penetration,
+            broadband quality and digital inclusivity still lag behind
+            several Asia-Pacific leaders.
+        </p>
+
+        <div class="story-divider"></div>
+
+        <div class="story-insight">
+
+            <h3>
+                Internet speed remains a competitive weakness
+            </h3>
+
+            <p>
+               High internet access does not automatically translate into digital equality. Although Australia ranks among the world’s most connected nations in terms of internet penetration, this visualisation reveals that broadband speed and digital performance still lag behind several major Asia–Pacific cities. Urban technology hubs such as Beijing, Seoul, and Tokyo significantly outperform Australian cities in median mobile internet speed, reflecting stronger infrastructure investment, denser network coverage, and faster technological deployment. Melbourne and Sydney remain competitive by global standards, yet their comparatively lower speeds highlight emerging limitations within Australia’s digital ecosystem. The graph also demonstrates that digital inequality extends beyond simple access to the internet. Factors such as affordability, network quality, digital literacy, and technological readiness increasingly determine how effectively individuals and businesses can participate in the digital economy. As digital services become central to education, employment, and communication, the quality of internet infrastructure is becoming just as important as availability itself.
+            </p>
+
+        </div>
+
+        <div class="story-insight secondary-insight">
+
+            <h3>
+                Access does not guarantee inclusion
+            </h3>
+
+            <p>
+                Australia achieves high internet penetration rates, but internet speed performance remains weaker than several leading Asia–Pacific cities.
+Beijing records the highest median mobile internet speed in the comparison, significantly outperforming both Melbourne and Sydney.
+            </p>
+
+        </div>
+
+        <!-- MINI KPI ROW -->
+
+        <div class="story-kpis">
+
+            <div class="story-kpi">
+
+                <span>
+                    Melbourne Speed
+                </span>
+
+                <h4>
+                    188 Mbps
+                </h4>
+
+            </div>
+
+            <div class="story-kpi">
+
+                <span>
+                    Beijing Speed
+                </span>
+
+                <h4>
+                    480 Mbps
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT VISUAL AREA -->
+
+    <div class="parallel-visual-grid">
+
+        <!-- GRAPH 1 -->
+
+        <div class="parallel-graph-card">
+
+            <div class="graph-label">
+                Internet Speed Ranking
+            </div>
+
+            <div id="vis-speed-ranking"></div>
+
+        </div>
+
+        <!-- GRAPH 2 -->
+
+        <div class="parallel-graph-card">
+
+            <div class="graph-label">
+                Global Digital Divide
+            </div>
+
+            <div id="cost-vs-speed"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+   <!-- ========================================= -->
+<!-- SECTION 5 + 6 COMBINED -->
+<!-- ========================================= -->
+
+<section class="analytics-comparison-section">
+
+    <!-- SECTION HEADER -->
+
+    <div class="analytics-header">
+
+        <span class="section-kicker">
+            Connectivity Patterns
+        </span>
+
+        <h2>
+            Wealth, Population, and Digital Connectivity
+        </h2>
+
+        <p>
+            Internet participation is strongly associated with economic
+            development and infrastructure investment, though population,
+            geography, and regional inequality continue to influence
+            connectivity outcomes worldwide.
+        </p>
+
+    </div>
+
+    <!-- TWO GRAPH GRID -->
+
+    <div class="analytics-grid">
+
+        <!-- ================================= -->
+        <!-- GRAPH 1 -->
+        <!-- ================================= -->
+
+        <div class="analytics-card">
+
+            <div class="graph-frame">
+
+                <div id="vis-wealth-connectivity"></div>
+
+            </div>
+
+            <!-- TEXT BELOW -->
+
+            <div class="graph-story">
+
+                <div class="story-tag">
+                    Economic Relationship
+                </div>
+
+                <h3>
+                    Wealthier countries generally achieve stronger connectivity
+                </h3>
+
+                <p>
+                    Countries with stronger economies generally achieve higher levels of internet connectivity due to greater investment in digital infrastructure and technology access. The graph shows a clear positive relationship between internet users and participation rates, with Australia performing above the global average. However, several nations with similar economic strength still outperform Australia in affordability and digital efficiency.
+                </p>
+
+                <div class="graph-note">
+
+                    Australia performs strongly compared with the global average.
+Economic development strongly influences digital infrastructure quality.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================= -->
+        <!-- GRAPH 2 -->
+        <!-- ================================= -->
+
+        <div class="analytics-card">
+
+            <div class="graph-frame">
+
+                <div id="vis-population-connectivity"></div>
+
+            </div>
+
+            <!-- TEXT BELOW -->
+
+            <div class="graph-story">
+
+                <div class="story-tag">
+                    Population Dynamics
+                </div>
+
+                <h3>
+                    Connectivity clusters around highly populated economies
+                </h3>
+
+                <p>
+                    Population size plays an important role in shaping internet connectivity patterns worldwide. Highly populated economies often form major digital clusters due to urbanisation and infrastructure concentration. Australia maintains high internet participation despite its relatively smaller population, demonstrating the advantages of strong national infrastructure and widespread digital adoption.
+                </p>
+
+                <div class="graph-note">
+
+                    Urbanisation supports faster internet adoption and infrastructure growth.
+But regional differences continue to influence global digital accessibility
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="paired-story-grid">
+
+    <!-- ================================= -->
+    <!-- ROW 1 -->
+    <!-- ================================= -->
+
+    <div class="paired-story-row">
+
+        <!-- LEFT TEXT -->
+
+        <div class="paired-text-card">
+
+            <span class="section-kicker">
+                Human & Regional Inequality
+            </span>
+
+            <h2>
+                Older populations face greater digital exclusion
+            </h2>
+
+            <p>
+               Digital inequality is not only shaped by geography and income, but also by age. The visualisation shows that older populations consistently record lower internet participation rates compared with younger age groups across most developed nations. Although Australia maintains high overall internet access, older Australians remain less digitally connected, particularly in areas such as online banking, streaming, and digital government services.
+            </p>
+
+            <div class="mini-callout">
+
+            Younger age groups consistently achieve near-universal internet participation.
+Older populations experience significantly lower levels of digital engagement.
+Australia follows the broader global trend of an age-based digital participation gap.
+
+            </div>
+
+            <div class="stat-chip-row">
+
+                <div class="stat-chip">
+                    <h4>90.5%</h4>
+                    <span>overall participation</span>
+                </div>
+
+                <div class="stat-chip">
+                    <h4>76.6%</h4>
+                    <span>older adults</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT GRAPH -->
+
+        <div class="paired-graph-card">
+
+            <div class="graph-top-label">
+                Age Participation Gap
+            </div>
+
+            <div id="vis-age-participation"></div>
+
+        </div>
+
+    </div>
+
+    <!-- ================================= -->
+    <!-- ROW 2 -->
+    <!-- ================================= -->
+
+    <div class="paired-story-row">
+
+        <!-- LEFT TEXT -->
+
+        <div class="paired-text-card">
+
+            <span class="section-kicker">
+                Asia-Pacific Comparison
+            </span>
+
+            <h2>
+                Regional digital performance remains highly unequal
+            </h2>
+
+            <p>
+               Digital connectivity across the Asia–Pacific region remains uneven despite rapid technological growth. Countries such as Singapore, Japan, and South Korea continue to lead in internet quality, speed, and digital readiness due to advanced infrastructure investment and strong technology adoption. Australia performs strongly overall and remains within the region’s top tier, although it still trails several regional leaders in broadband performance and connectivity efficiency.
+            </p>
+
+            <div class="mini-callout">
+
+                Australia remains a high-performing digital economy within the region. Developing economies are improving rapidly but still face infrastructure limitations.
+
+            </div>
+
+            <div class="stat-chip-row">
+
+                <div class="stat-chip">
+                    <h4>Top Tier</h4>
+                    <span>regional ranking</span>
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT GRAPH -->
+
+        <div class="paired-graph-card">
+
+            <div class="graph-top-label">
+                Asia-Pacific Connectivity
+            </div>
+
+            <div id="vis-asia-pacific"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+ <section class="section-light-section inclusivity-section">
+
+    <!-- TOP HEADER -->
+
+    <div class="editorial-top-header">
+
+        <span class="section-kicker">
+            Internet Inclusivity Components
+        </span>
+
+        <h2>
+            Australia's Digital Readiness Landscape
+        </h2>
+
+        <p class="section-intro">
+            Digital participation depends on far more than internet access.
+            Infrastructure quality, affordability, online trust, and digital literacy
+            all shape how effectively populations engage in the digital economy.
+        </p>
+
+    </div>
+
+
+    <!-- MAIN CARD -->
+
+    <div class="inclusivity-dashboard-card">
+
+        <!-- LEFT PANEL -->
+
+        <div class="inclusivity-story-panel">
+
+            <span class="mini-kicker">
+                Readiness Analysis
+            </span>
+
+            <h3>
+                Australia remains digitally strong, but regional inequalities persist
+            </h3>
+
+            <p>
+                Australia remains one of the world’s strongest digitally connected nations, supported by high internet access, digital literacy, and online trust. However, it is revealed that digital readiness is not evenly distributed across the country. Differences in affordability, infrastructure quality, and regional accessibility continue to create participation gaps between Australian states and territories.
+            </p>
+
+
+            <!-- STATS -->
+
+            <div class="stat-grid">
+
+                <div class="stat-box">
+                    <span class="stat-label">Australia</span>
+                    <h4>Top Tier</h4>
+                    <p>global digital readiness</p>
+                </div>
+
+
+            </div>
+
+
+            <!-- CALLOUT -->
+
+            <div class="editorial-callout">
+
+                <h5>Key Observation</h5>
+
+                <p>
+                   Australia maintains strong digital readiness overall, although affordability and infrastructure differences continue to create regional participation gaps across states and territories.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT PANEL -->
+
+        <div class="inclusivity-graph-panel">
+
+            <div class="graph-label">
+                Global Digital Readiness
+            </div>
+
+            <div id="vis-digital-readiness"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- ===================================================== -->
+<!-- SECTION 10 + 11 -->
+<!-- FLAGSHIP + HUMAN IMPACT -->
+<!-- ===================================================== -->
+
+<section class="final-story-section">
+
+
+    <!-- ===================================== -->
+    <!-- TOP INTRO -->
+    <!-- ===================================== -->
+
+    <div class="final-story-header">
+
+        <span class="section-kicker">
+            Flagship Visualisation
+        </span>
+
+        <h2>
+            Australia’s Hidden Digital Divide
+        </h2>
+
+        <p>
+            Despite Australia’s strong global rankings, digital inequality
+            continues to affect affordability, internet quality,
+            and accessibility across remote communities and vulnerable groups.
+        </p>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- MAIN GRID -->
+    <!-- ===================================== -->
+
+    <div class="final-story-grid">
+
+
+        <!-- LEFT TEXT PANEL -->
+
+        <div class="final-story-text-panel">
+
+            <span class="mini-kicker">
+                Digital Inequality
+            </span>
+
+            <h3>
+                National success masks major regional inequality
+            </h3>
+
+            <p>
+                Australia’s strong national digital rankings often conceal major inequalities between urban and regional communities. While capital cities benefit from stronger infrastructure, affordability, and digital services, remote and Indigenous communities continue to experience lower connectivity and reduced digital inclusion. The visualisation highlights that digital inequality in Australia increasingly reflects differences in accessibility, affordability, and infrastructure quality rather than basic internet availability alone.
+            </p>
+
+            <div class="editorial-callout">
+
+                <h5>Key Insight</h5>
+
+                <p>
+                    Australia maintains high national digital inclusion overall, but significant regional and socioeconomic gaps continue to affect remote and vulnerable communities.
+                </p>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="stat-grid">
+
+                <div class="stat-box">
+                    <span class="stat-label">Capital Cities</span>
+                    <h4>Highest</h4>
+                    <p>national inclusion levels</p>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-label">Remote Regions</span>
+                    <h4>Lowest</h4>
+                    <p>digital accessibility outcomes</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT GRAPH -->
+
+        <div class="final-story-graph-panel">
+
+            <div class="graph-label">
+                Australia’s Internal Divide
+            </div>
+
+            <div id="vis-hidden-divide"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- HUMAN IMPACT SECTION -->
+    <!-- ===================================== -->
+
+    <div class="human-impact-card">
+
+        <div class="human-impact-text">
+
+            <span class="mini-kicker">
+                Human Impact
+            </span>
+
+            <h3>
+                Digital inequality now affects education,
+                employment, healthcare, and civic participation
+            </h3>
+
+            <p>
+                Digital inequality now affects far more than internet access alone. As education, employment, healthcare, and government services become increasingly digital, reliable connectivity has become essential for full participation in modern society. The visualisation shows that countries with stronger digital infrastructure consistently achieve better outcomes across multiple dimensions of connectivity, while weaker digital systems risk reinforcing broader social and economic inequality.
+            </p>
+
+            <div class="quote-box">
+
+                Digital access is no longer simply a technological issue. It increasingly shapes education, employment opportunities, healthcare access, and social participation.
+
+            </div>
+
+        </div>
+
+
+        <!-- RADAR GRAPH -->
+
+        <div class="human-impact-graph">
+
+            <div class="graph-label dark-label">
+                Global Digital Constellation
+            </div>
+
+            <div id="vis-global-readiness"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- ========================================== -->
+    <!-- FOOTER -->
+    <!-- ========================================== -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <p>
+                Author: Wenbo Guo (Student ID: 36145815)
+            </p>
+
+            <p>
+                Unit: FIT2179 Data Visualisation
+            </p>
+
+            <p>
+                Data Sources:
+                Kaggle, ABS, World Bank, Ookla,
+                Internet Inclusivity Index, ReasearchGate, Geojson from Github 
+            </p>
+
+            <p>
+                Created using Vega-Lite, designed with help of chatgpt
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================== -->
+
+    <script src="Js/script.js"></script>
+
+</body>
+</html>
+

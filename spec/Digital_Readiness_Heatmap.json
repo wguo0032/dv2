@@ -1,0 +1,107 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Australia's State Digital Divide",
+    "subtitle": "Digital inclusion, affordability, access, and digital capability across Australian states",
+    "fontSize": 28,
+    "subtitleFontSize": 14,
+    "anchor": "start",
+    "offset": 20
+  },
+  "width": 1200,
+  "height": 820,
+  "projection": {
+    "type": "mercator",
+    "center": [
+      134,
+      -28
+    ],
+    "scale": 1250
+  },
+  "params": [
+    {
+      "name": "hover",
+      "select": {
+        "type": "point",
+        "on": "mouseover",
+        "clear": "mouseout"
+      }
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "url": "Data/states.geojson",
+        "format": {
+          "property": "features"
+        }
+      },
+      "transform": [
+        {
+          "lookup": "properties.STATE_NAME",
+          "from": {
+            "data": {
+              "url": "Data/Australia_Digital_Map.csv"
+            },
+            "key": "STATE_NAME",
+            "fields": [
+              "inclusion_score",
+              "access",
+              "affordability",
+              "digital_ability"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1.5,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "opacity": {
+          "condition": {
+            "param": "hover",
+            "value": 1
+          },
+          "value": 0.85
+        },
+        "color": {
+          "field": "inclusion_score",
+          "type": "quantitative",
+          "scale": {
+            "scheme": "blues",
+            "domain": [
+              65,
+              80
+            ]
+          },
+          "title": "Digital Inclusion"
+        },
+        "tooltip": [
+          {
+            "field": "properties.STATE_NAME",
+            "title": "State"
+          },
+          {
+            "field": "inclusion_score",
+            "title": "Inclusion Score"
+          },
+          {
+            "field": "access",
+            "title": "Access"
+          },
+          {
+            "field": "affordability",
+            "title": "Affordability"
+          },
+          {
+            "field": "digital_ability",
+            "title": "Digital Ability"
+          }
+        ]
+      }
+    }
+  ]
+}

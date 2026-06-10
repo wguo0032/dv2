@@ -1,0 +1,9 @@
+STATE_NAME,lon,lat,inclusion_score,access,affordability,digital_ability
+New South Wales,147,-33,73,72,95,65
+Victoria,145,-37,74,73,96,66
+Queensland,145,-21,73,72,95,65
+South Australia,135,-30,71,69,94,63
+Western Australia,122,-25,74,73,96,66
+Tasmania,147,-42,70,68,94,62
+Northern Territory,133,-19,69,64,94,63
+Australian Capital Territory,149,-35,78,75,96,71

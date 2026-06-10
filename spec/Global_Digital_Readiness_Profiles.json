@@ -1,0 +1,237 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "#07111f",
+  "width": 850,
+  "height": 750,
+  "padding": 40,
+  "title": {
+    "text": "GLOBAL DIGITAL CONSTELLATION",
+    "subtitle": "Comparing digital readiness across major economies",
+    "anchor": "middle",
+    "fontSize": 28,
+    "subtitleFontSize": 15,
+    "color": "white",
+    "subtitleColor": "#b8c7d9"
+  },
+  "data": {
+    "url": "Data/global_connectivity_constellation.csv"
+  },
+  "transform": [
+    {
+      "fold": [
+        "Internet_Access",
+        "Broadband_Speed",
+        "Mobile_Speed",
+        "Bandwidth_Capacity",
+        "Median_Download_Speed"
+      ],
+      "as": [
+        "Metric",
+        "Score"
+      ]
+    },
+    {
+      "filter": "datum.Score != null"
+    },
+    {
+      "calculate": "datum.Metric == 'Internet_Access' ? 1 : datum.Metric == 'Broadband_Speed' ? 2 : datum.Metric == 'Mobile_Speed' ? 3 : datum.Metric == 'Bandwidth_Capacity' ? 4 : 5",
+      "as": "order"
+    },
+    {
+      "calculate": "datum.Metric == 'Internet_Access' ? 0 : datum.Metric == 'Broadband_Speed' ? 220 : datum.Metric == 'Mobile_Speed' ? 140 : datum.Metric == 'Bandwidth_Capacity' ? -140 : -220",
+      "as": "baseX"
+    },
+    {
+      "calculate": "datum.Metric == 'Internet_Access' ? -1 : datum.Metric == 'Broadband_Speed' ? -0.35 : datum.Metric == 'Mobile_Speed' ? 0.8 : datum.Metric == 'Bandwidth_Capacity' ? 0.8 : -0.35",
+      "as": "baseYFactor"
+    },
+    {
+      "calculate": "datum.baseX * (datum.Score / 100)",
+      "as": "x"
+    },
+    {
+      "calculate": "260 * datum.baseYFactor * (datum.Score / 100)",
+      "as": "y"
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "radius": 60
+          },
+          {
+            "radius": 120
+          },
+          {
+            "radius": 180
+          },
+          {
+            "radius": 240
+          },
+          {
+            "radius": 300
+          }
+        ]
+      },
+      "mark": {
+        "type": "arc",
+        "stroke": "rgba(255,255,255,0.12)",
+        "fill": null,
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "radius": {
+          "field": "radius",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "interpolate": "linear-closed",
+        "strokeWidth": 3,
+        "opacity": 0.75,
+        "point": {
+          "filled": true,
+          "size": 100
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              -260,
+              260
+            ]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              260,
+              -260
+            ]
+          }
+        },
+        "detail": {
+          "field": "Country"
+        },
+        "order": {
+          "field": "order",
+          "type": "ordinal"
+        },
+        "color": {
+          "field": "Country",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Australia",
+              "South Korea",
+              "Japan",
+              "Singapore",
+              "United States",
+              "United Kingdom",
+              "India",
+              "Brazil"
+            ],
+            "range": [
+              "#f4a261",
+              "#2a9d8f",
+              "#457b9d",
+              "#9b5de5",
+              "#e63946",
+              "#ff006e",
+              "#3a86ff",
+              "#6a994e"
+            ]
+          },
+          "legend": {
+            "title": "Countries",
+            "labelColor": "white",
+            "titleColor": "white",
+            "orient": "right"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "Country",
+            "type": "nominal"
+          },
+          {
+            "field": "Metric",
+            "type": "nominal"
+          },
+          {
+            "field": "Score",
+            "type": "quantitative",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "label": "Internet Access",
+            "x": 0,
+            "y": -310
+          },
+          {
+            "label": "Broadband",
+            "x": 300,
+            "y": -90
+          },
+          {
+            "label": "Mobile",
+            "x": 180,
+            "y": 260
+          },
+          {
+            "label": "Bandwidth",
+            "x": -180,
+            "y": 260
+          },
+          {
+            "label": "Download",
+            "x": -300,
+            "y": -90
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 16,
+        "fontWeight": "bold",
+        "color": "#dfe7f2"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

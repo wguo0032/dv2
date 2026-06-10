@@ -1,0 +1,179 @@
+
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json", 
+  "title": {
+    "text": "Australia in the Global Internet Landscape",
+    "subtitle": "Internet penetration rates across the world highlight the global digital divide",
+    "anchor": "start",
+    "fontSize": 24,
+    "subtitleFontSize": 14,
+    "offset": 15
+  },
+
+  "width": 1200,
+  "height": 520,
+
+  "projection": {
+    "type": "equalEarth"
+  },
+
+  "layer": [
+
+    {
+      "data": {
+        "url": "Data/world.geojson",
+        "format": {
+          "property": "features"
+        }
+      },
+
+      "transform": [
+        {
+          "lookup": "properties.name",
+          "from": {
+            "data": {
+              "url": "Data/Internet_Users_by_Country_and_Population.csv"
+            },
+            "key": "Country",
+            "fields": [
+              "Percentage_Internet_Users",
+              "Internet users",
+              "Population"
+            ]
+          }
+        }
+      ],
+
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.4
+      },
+
+      "encoding": {
+        "color": {
+          "field": "Percentage_Internet_Users",
+          "type": "quantitative",
+          "title": "Internet Penetration (%)",
+          "scale": {
+            "scheme": "blues",
+            "domain": [0, 100]
+          }
+        },
+
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Country"
+          },
+          {
+            "field": "Percentage_Internet_Users",
+            "title": "Internet Access",
+            "type": "quantitative",
+            "format": ".1f"
+          },
+          {
+            "field": "Internet users",
+            "title": "Internet Users",
+            "type": "quantitative",
+            "format": ","
+          },
+          {
+            "field": "Population",
+            "title": "Population",
+            "type": "quantitative",
+            "format": ","
+          }
+        ]
+      }
+    },
+
+    {
+      "data": {
+        "url": "Data/world.geojson",
+        "format": {
+          "property": "features"
+        }
+      },
+
+      "transform": [
+        {
+          "filter": "datum.properties.name == 'Australia'"
+        }
+      ],
+
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "stroke": "#ff9500",
+        "strokeWidth": 2.5
+      }
+    },
+
+    {
+      "data": {
+        "values": [
+          {
+            "country": "Australia",
+            "lon": 134,
+            "lat": -25,
+            "label": "Australia ranks among the world's most connected nations"
+          }
+        ]
+      },
+
+      "mark": {
+        "type": "text",
+        "fontSize": 8,
+        "fontWeight": "bold",
+        "color": "#3d3400",
+        "align": "left",
+        "dx": 15,
+        "dy": -10
+      },
+
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+
+        "text": {
+          "field": "label"
+        }
+      }
+    }  
+
+  ],
+
+  "config": {
+    "background": "#fafafa",
+
+    "view": {
+      "stroke": null
+    },
+
+    "legend": {
+      "orient": "bottom",
+      "gradientLength": 300,
+      "titleFontSize": 12,
+      "labelFontSize": 11
+    },
+
+    "style": {
+      "guide-title": {
+        "fontSize": 14
+      },
+
+      "guide-label": {
+        "fontSize": 11
+      }
+    }
+  }
+}
+

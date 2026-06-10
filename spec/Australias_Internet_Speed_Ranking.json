@@ -1,0 +1,112 @@
+
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "title": {
+    "text": "Australia's Internet Speed Ranking",
+    "subtitle": "Major Asia-Pacific and Western cities compared by median mobile internet speed",
+    "anchor": "start",
+    "fontSize": 24,
+    "subtitleFontSize": 14
+  },
+
+  "width": 560,
+  "height": 480,
+
+  "data": {
+    "url": "Data/Internet_Download_Speed_Comparison.csv"
+  },
+
+  "transform": [
+
+    {
+      "filter": {
+        "field": "city",
+        "oneOf": [
+          "Melbourne",
+          "Sydney",
+          "Seoul",
+          "Tokyo",
+          "New York",
+          "London",
+          "New Delhi",
+          "Beijing"
+          
+        ]
+      }
+    },
+
+    {
+      "calculate": "datum.city + ', ' + datum.country",
+      "as": "location"
+    }
+
+  ],
+
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 4
+  },
+
+  "encoding": {
+
+    "y": {
+      "field": "location",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+
+    "x": {
+      "field": "median_speed",
+      "type": "quantitative",
+      "title": "Median Internet Speed (Mbps)"
+    },
+
+    "color": {
+
+      "condition": {
+        "test": "datum.country == 'Australia'",
+        "value": "#ff9500"
+      },
+
+      "value": "#b8c4d6"
+    },
+
+    "tooltip": [
+
+      {
+        "field": "city",
+        "title": "City"
+      },
+
+      {
+        "field": "country",
+        "title": "Country"
+      },
+
+      {
+        "field": "median_speed",
+        "title": "Median Speed",
+        "format": ".2f"
+      }
+
+    ]
+  },
+
+  "config": {
+
+    "background": "#fafafa",
+
+    "view": {
+      "stroke": null
+    },
+
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "gridColor": "#e5e5e5"
+    }
+  }
+}
+
